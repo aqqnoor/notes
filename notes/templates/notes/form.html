@@ -1,0 +1,18 @@
+{% extends 'notes/base.html' %}
+
+{% block speech %}{% if form.instance.pk %}Подправим этот свиток.{% else %}Перо готово, пишите!{% endif %}{% endblock %}
+
+{% block content %}
+  <form class="paper" method="post">
+    {% csrf_token %}
+    <h1>{% if form.instance.pk %}Редактирование{% else %}Новая заметка{% endif %}</h1>
+    <label for="id_title">Заголовок</label>
+    {{ form.title }}
+    {{ form.title.errors }}
+    <label for="id_text">Текст</label>
+    {{ form.text }}
+    {{ form.text.errors }}
+    <button class="button">Сохранить</button>
+    <a href="{% url 'note_list' %}">Отмена</a>
+  </form>
+{% endblock %}

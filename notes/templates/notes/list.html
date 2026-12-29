@@ -1,0 +1,21 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+  <a class="button" href="{% url 'note_create' %}">Новая заметка</a>
+
+  <div class="notes">
+    {% for note in notes %}
+      <article class="paper">
+        <h2>{{ note.title }}</h2>
+        <div class="text">{{ note.text|linebreaks }}</div>
+        {% if note.created_at %}<time>{{ note.created_at|date:"d.m.Y H:i" }}</time>{% endif %}
+        <div class="actions">
+          <a href="{% url 'note_edit' note.pk %}">Редактировать</a>
+          <a class="danger" href="{% url 'note_delete' note.pk %}">Удалить</a>
+        </div>
+      </article>
+    {% empty %}
+      <p class="paper">Свитков пока нет. Создайте первую заметку!</p>
+    {% endfor %}
+  </div>
+{% endblock %}

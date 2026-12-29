@@ -1,0 +1,12 @@
+{% extends 'notes/base.html' %}
+
+{% block speech %}Точно? Обратного заклинания нет!{% endblock %}
+
+{% block content %}
+  <form class="paper" method="post">
+    {% csrf_token %}
+    <h1>Удалить «{{ note.title }}»?</h1>
+    <button class="button button-danger">Удалить</button>
+    <a href="{% url 'note_list' %}">Отмена</a>
+  </form>
+{% endblock %}
