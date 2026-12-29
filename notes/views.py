@@ -23,7 +23,9 @@ def note_edit(request,pk):
     note = get_object_or_404(Note, pk=pk)
     form = NoteForm(request.POST or None, instance = note)
     if form.is_valid():
-        form.save()
+        note= form.save(commit=False)
+        note.owner = request.user
+        note.save()
         return redirect('note_list')
     return render(request,'notes/form.html', {'form':form})
 
