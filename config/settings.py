@@ -20,9 +20,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'ваш-старый-ключ')
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-h5zAgyyVVKwLyVuvwC00FmgyKs24GrDRkt1XUMCZBo5wWxa6gx6DmBwlKOzcozjysJQ')
 DEBUG = os.environ.get('DEBUG', '1') == '1'
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'ВАШ_ЛОГИН.pythonanywhere.com']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'aqqnoor.pythonanywhere.com']
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'note_list'
@@ -123,5 +123,5 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CSRF_TRUSTED_ORIGINS = ['https://ВАШ_ЛОГИН.pythonanywhere.com']
+CSRF_TRUSTED_ORIGINS = ['https://aqqnoor.pythonanywhere.com']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
