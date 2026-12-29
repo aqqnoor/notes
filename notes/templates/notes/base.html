@@ -1,5 +1,11 @@
 {% load static %}<!DOCTYPE html>
 <html lang="ru">
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button class="button">Выйти</button>
+  </form>
+{% endif %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

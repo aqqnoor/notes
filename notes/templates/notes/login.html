@@ -1,0 +1,16 @@
+{% extends 'notes/base.html' %}
+
+{% block speech %}Стой! Назови пароль.{% endblock %}
+
+{% block content %}
+  <form class="paper" method="post">
+    {% csrf_token %}
+    <h1>Вход</h1>
+    {{ form.non_field_errors }}
+    <label for="id_username">Логин</label>
+    {{ form.username }}
+    <label for="id_password">Пароль</label>
+    {{ form.password }}
+    <button class="button">Войти</button>
+  </form>
+{% endblock %}
